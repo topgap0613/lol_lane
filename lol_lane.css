@@ -1,0 +1,172 @@
+/* Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Cinzel:wght@600;700&display=swap");
+
+/* ==== Theme Tokens (LoL vibe) ==== */
+:root{
+  --lol-deep-1:#0a1428;
+  --lol-panel:#0f1f36;
+  --lol-line:#1f3555;
+  --lol-gold:#c8aa6e;
+  --lol-blue:#2aa9e0;
+  --text-strong:#f0e6d2;
+  --text-dim:#b9c4d6;
+  --shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+/* ==== Layout / Background ==== */
+body {
+  font-family: "Noto Sans KR", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background:
+    radial-gradient(1200px 700px at 70% -10%, rgba(42,169,224,0.10), transparent 60%),
+    radial-gradient(900px 600px at 10% 120%, rgba(200,170,110,0.08), transparent 60%),
+    linear-gradient(180deg, #0a1222 0%, var(--lol-deep-1) 45%, #070d1a 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text-strong);
+}
+
+/* ==== Card / Container ==== */
+.container {
+  width: 100%;
+  max-width: 540px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00) 60%),
+    var(--lol-panel);
+  border-radius: 18px;
+  padding: 36px 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid var(--lol-line);
+}
+.container:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.55);
+}
+
+/* ==== Page visibility ==== */
+#start-page, #qna-page, #result-page { display: none; }
+#start-page.active, #qna-page.active, #result-page.active { display: block; }
+
+/* ==== Typography ==== */
+h1 {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  font-size: 26px;
+  margin: 0 0 12px;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.25);
+}
+p { font-size: 15.5px; color: var(--text-dim); line-height: 1.7; margin: 0.5rem 0 0; }
+.inline-link{ color: var(--lol-gold); text-decoration: underline; }
+
+/* ==== Buttons ==== */
+.btn {
+  width: 100%;
+  padding: 14px 0;
+  font-size: 17px;
+  font-weight: 700;
+  border: 1px solid rgba(200,170,110,0.45);
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.06s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+  color: var(--text-strong);
+  background: linear-gradient(180deg, #12294a 0%, #0e213d 60%, #0b1a31 100%);
+}
+.btn:hover{ filter: brightness(1.05); }
+.btn:active{ transform: translateY(1px); }
+.btn:focus-visible{ outline: 2px solid var(--lol-blue); outline-offset: 2px; }
+
+.primary { /* 강조 버튼 */
+  background: linear-gradient(180deg, #2b3f63 0%, #1d2e4c 60%, #15243c 100%);
+}
+
+.answer-btn {
+  background: linear-gradient(180deg, #1b2a44 0%, #17253c 60%, #131f33 100%);
+  color: #d6dfef;
+  border: 1px solid rgba(46,79,120,0.7);
+  margin-top: 14px;
+}
+
+.ghost-btn{
+  background: transparent;
+  border-color: rgba(200,170,110,0.25);
+  box-shadow: none;
+}
+
+.link-btn {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* ==== Actions layout ==== */
+.actions{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+.actions.subtle{ margin-top: 14px; }
+
+/* ==== Progress Bar ==== */
+#progress-bar {
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(180deg, #0c1627, #0a1423);
+  border-radius: 6px;
+  margin: 18px 0 22px;
+  overflow: hidden;
+  border: 1px solid var(--lol-line);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+  position: relative;
+}
+#progress {
+  width: 0%;
+  height: 100%;
+  background:
+    linear-gradient(90deg, rgba(42,169,224,0.15) 0%, rgba(42,169,224,0.5) 50%, rgba(42,169,224,0.15) 100%),
+    linear-gradient(180deg, #2aa9e0, #1e7fb1);
+  transition: width 0.35s ease;
+  position: relative;
+}
+#progress::before{
+  content:"";
+  position:absolute;
+  top: -30%;
+  left: -20%;
+  width: 40%;
+  height: 160%;
+  transform: skewX(-25deg);
+  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.25), rgba(255,255,255,0) 60%);
+  animation: sweep 2.2s linear infinite;
+  pointer-events:none;
+}
+@keyframes sweep{
+  0%{ left:-30%; }
+  100%{ left:110%; }
+}
+
+/* ==== Result Image ==== */
+#result-img {
+  max-width: 260px;
+  border-radius: 10px;
+  margin-top: 20px;
+  border: 1px solid rgba(200,170,110,0.6);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(42,169,224,0.18);
+}
+
+/* Misc */
+.small-note{ font-size: 12.5px; color: #9fb0c8; }
+hr{ border: none; height: 1px; background: linear-gradient(90deg, transparent, rgba(200,170,110,0.35), transparent); margin: 20px 0; }
+
+@media (max-width: 420px){
+  .container{ padding: 28px 20px; border-radius: 16px; }
+  h1{ font-size: 22px; }
+}

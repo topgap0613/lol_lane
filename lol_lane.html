@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="lol_lane.css" rel="stylesheet" type="text/css" />
+    <title>롤 라인 추천받기</title>
+  </head>
+  <body>
+    <div class="container">
+      <!-- 시작 화면 -->
+      <section id="start-page" class="active">
+        <h1>롤 라인 추천받기</h1>
+        <p>
+          간단한 테스트를 통해<br />내 성격에 맞는 롤 라인을 알아보자!
+        </p>
+        <button id="start-btn" class="btn">테스트 시작하기</button>
+        <p class="small-note">
+          바로 플레이하고 싶다면
+          <a
+            class="inline-link"
+            href="https://www.leagueoflegends.com/ko-kr/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >롤 공식 사이트</a
+          >
+          로 이동하세요.
+        </p>
+      </section>
+
+      <!-- Q&A 화면 -->
+      <section id="qna-page">
+        <div id="progress-bar">
+          <div id="progress"></div>
+        </div>
+        <h2 id="question-title">질문</h2>
+        <div id="answer-box"><!-- JS로 답변 버튼들이 추가될 영역 --></div>
+
+        <div class="actions subtle">
+          <button id="retry-mid-btn" class="btn ghost-btn">처음으로</button>
+          <a
+            id="open-lol-mid"
+            class="btn link-btn ghost-btn"
+            href="https://www.leagueoflegends.com/ko-kr/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >롤 공식 사이트</a
+          >
+        </div>
+      </section>
+
+      <!-- 결과 화면 -->
+      <section id="result-page">
+        <h1>당신의 라인 유형은...</h1>
+        <h2 id="result-title">결과 이름</h2>
+        <img
+          id="result-img"
+          src="https://placehold.co/250x250/5a67d8/FFF?text=Result"
+          alt="결과 이미지"
+        />
+        <p id="result-desc">결과 설명이 여기에 들어갑니다.</p>
+
+        <div class="actions">
+          <button id="retry-btn" class="btn primary">다시하기</button>
+          <a
+            id="open-lol"
+            class="btn link-btn"
+            href="https://www.leagueoflegends.com/ko-kr/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >롤 공식 사이트 열기</a
+          >
+        </div>
+      </section>
+    </div>
+    <script src="lol_lane.js"></script>
+  </body>
+</html>
